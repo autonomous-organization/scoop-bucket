@@ -1,0 +1,28 @@
+{
+    "version": "0.1.0-preview.10",
+    "description": "No-code appliance and control-plane host for auto-org",
+    "homepage": "https://github.com/danielgerlag/auto-org",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/danielgerlag/auto-org/releases/download/v0.1.0-preview.10/aorg-server-win-x64.zip",
+            "hash": "7db71296d8ee9ebd987df2f9a7819482fd92d4435198e7d8e2a89b660cab9c1b"
+        }
+    },
+    "bin": "aorg-server.exe",
+    "checkver": {
+        "url": "https://api.github.com/repos/danielgerlag/auto-org/releases",
+        "jsonpath": "$[0].tag_name",
+        "regex": "v(.+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/danielgerlag/auto-org/releases/download/v$version/aorg-server-win-x64.zip",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt"
+                }
+            }
+        }
+    }
+}

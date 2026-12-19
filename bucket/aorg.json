@@ -1,0 +1,28 @@
+{
+    "version": "0.1.0-preview.10",
+    "description": "CLI for verifying, building, and running auto-org (.aorg) specifications",
+    "homepage": "https://github.com/danielgerlag/auto-org",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/danielgerlag/auto-org/releases/download/v0.1.0-preview.10/aorg-win-x64.zip",
+            "hash": "b44c5e59ccded392f7b006c95f38638aee658fc70e3b1f136bca152fe00030a9"
+        }
+    },
+    "bin": "aorg.exe",
+    "checkver": {
+        "url": "https://api.github.com/repos/danielgerlag/auto-org/releases",
+        "jsonpath": "$[0].tag_name",
+        "regex": "v(.+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/danielgerlag/auto-org/releases/download/v$version/aorg-win-x64.zip",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt"
+                }
+            }
+        }
+    }
+}
